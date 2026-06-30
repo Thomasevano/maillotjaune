@@ -1,0 +1,1050 @@
+{
+ "race": "Tour de France 2026",
+ "source": "procyclingstats.com (preliminary startlist) — nationalities cross-referenced from ouest-france.fr",
+ "verified_via": "Chrome browser",
+ "fetched": "2026-06-30",
+ "note": "Preliminary: no bib numbers assigned yet; INEOS & Pinarello squads not yet complete.",
+ "teams": [
+  {
+   "team": "UAE Team Emirates - XRG",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "POGAČAR",
+     "first": "Tadej",
+     "nat": "SLO"
+    },
+    {
+     "last": "DEL TORO",
+     "first": "Isaac",
+     "nat": "MEX"
+    },
+    {
+     "last": "WELLENS",
+     "first": "Tim",
+     "nat": "BEL"
+    },
+    {
+     "last": "MCNULTY",
+     "first": "Brandon",
+     "nat": "É-U"
+    },
+    {
+     "last": "YATES",
+     "first": "Adam",
+     "nat": "GBR"
+    },
+    {
+     "last": "VERMEERSCH",
+     "first": "Florian",
+     "nat": "BEL"
+    },
+    {
+     "last": "POLITT",
+     "first": "Nils",
+     "nat": "ALL"
+    },
+    {
+     "last": "GROßSCHARTNER",
+     "first": "Felix",
+     "nat": "AUT"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Alpecin - Premier Tech",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "PHILIPSEN",
+     "first": "Jasper",
+     "nat": "BEL"
+    },
+    {
+     "last": "VAN DER POEL",
+     "first": "Mathieu",
+     "nat": "P-B"
+    },
+    {
+     "last": "VERSTRYNGE",
+     "first": "Emiel",
+     "nat": "BEL"
+    },
+    {
+     "last": "RICKAERT",
+     "first": "Jonas",
+     "nat": "BEL"
+    },
+    {
+     "last": "MARSMAN",
+     "first": "Tim",
+     "nat": "P-B"
+    },
+    {
+     "last": "DEBRUYNE",
+     "first": "Ramses",
+     "nat": "BEL"
+    },
+    {
+     "last": "PLANCKAERT",
+     "first": "Edward",
+     "nat": "BEL"
+    },
+    {
+     "last": "DILLIER",
+     "first": "Silvan",
+     "nat": "SUI"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Bahrain - Victorious",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "TIBERI",
+     "first": "Antonio",
+     "nat": "ITA"
+    },
+    {
+     "last": "MARTINEZ",
+     "first": "Lenny",
+     "nat": "FRA"
+    },
+    {
+     "last": "MOHORIČ",
+     "first": "Matej",
+     "nat": "SVN"
+    },
+    {
+     "last": "BAUHAUS",
+     "first": "Phil",
+     "nat": "ALL"
+    },
+    {
+     "last": "CARUSO",
+     "first": "Damiano",
+     "nat": "ITA"
+    },
+    {
+     "last": "GRADEK",
+     "first": "Kamil",
+     "nat": "POL"
+    },
+    {
+     "last": "STANNARD",
+     "first": "Robert",
+     "nat": "AUS"
+    },
+    {
+     "last": "VAN MECHELEN",
+     "first": "Vlad",
+     "nat": "BEL"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Decathlon CMA CGM Team",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "SEIXAS",
+     "first": "Paul",
+     "nat": "FRA"
+    },
+    {
+     "last": "KOOIJ",
+     "first": "Olav",
+     "nat": "P-B"
+    },
+    {
+     "last": "RICCITELLO",
+     "first": "Matthew",
+     "nat": "USA"
+    },
+    {
+     "last": "BENOOT",
+     "first": "Tiesj",
+     "nat": "BEL"
+    },
+    {
+     "last": "HOOLE",
+     "first": "Daan",
+     "nat": "P-B"
+    },
+    {
+     "last": "PRODHOMME",
+     "first": "Nicolas",
+     "nat": "FRA"
+    },
+    {
+     "last": "PARET-PEINTRE",
+     "first": "Aurélien",
+     "nat": "FRA"
+    },
+    {
+     "last": "BOL",
+     "first": "Cees",
+     "nat": "P-B"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "EF Education - EasyPost",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "HEALY",
+     "first": "Ben",
+     "nat": "IRL"
+    },
+    {
+     "last": "ASGREEN",
+     "first": "Kasper",
+     "nat": "DAN"
+    },
+    {
+     "last": "CARAPAZ",
+     "first": "Richard",
+     "nat": "COL"
+    },
+    {
+     "last": "BAUDIN",
+     "first": "Alex",
+     "nat": "FRA"
+    },
+    {
+     "last": "QUINN",
+     "first": "Sean",
+     "nat": "USA"
+    },
+    {
+     "last": "STEINHAUSER",
+     "first": "Georg",
+     "nat": "ALL"
+    },
+    {
+     "last": "WALKER",
+     "first": "Max",
+     "nat": "GBR"
+    },
+    {
+     "last": "VALGREN",
+     "first": "Michael",
+     "nat": "DAN"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Groupama - FDJ United",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "MARTIN",
+     "first": "Guillaume",
+     "nat": "FRA"
+    },
+    {
+     "last": "GRÉGOIRE",
+     "first": "Romain",
+     "nat": "FRA"
+    },
+    {
+     "last": "BERTHET",
+     "first": "Clément",
+     "nat": "FRA"
+    },
+    {
+     "last": "BRAZ AFONSO",
+     "first": "Clément",
+     "nat": "FRA"
+    },
+    {
+     "last": "GERMANI",
+     "first": "Lorenzo",
+     "nat": "ITA"
+    },
+    {
+     "last": "PACHER",
+     "first": "Quentin",
+     "nat": "FRA"
+    },
+    {
+     "last": "RUSSO",
+     "first": "Clément",
+     "nat": "FRA"
+    },
+    {
+     "last": "COSTIOU",
+     "first": "Ewen",
+     "nat": "FRA"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Netcompany INEOS",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "GANNA",
+     "first": "Filippo",
+     "nat": "ITA"
+    },
+    {
+     "last": "KWIATKOWSKI",
+     "first": "Michał",
+     "nat": "POL"
+    },
+    {
+     "last": "VAUQUELIN",
+     "first": "Kévin",
+     "nat": "FRA"
+    },
+    {
+     "last": "GODON",
+     "first": "Dorian",
+     "nat": "FRA"
+    },
+    {
+     "last": "ARENSMAN",
+     "first": "Thymen",
+     "nat": "NED"
+    }
+   ],
+   "count": 5
+  },
+  {
+   "team": "Lidl - Trek",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "AYUSO",
+     "first": "Juan",
+     "nat": "ESP"
+    },
+    {
+     "last": "PEDERSEN",
+     "first": "Mads",
+     "nat": "DAN"
+    },
+    {
+     "last": "VACEK",
+     "first": "Mathias",
+     "nat": "TCH"
+    },
+    {
+     "last": "SKJELMOSE",
+     "first": "Mattias",
+     "nat": "DAN"
+    },
+    {
+     "last": "SIMMONS",
+     "first": "Quinn",
+     "nat": "USA"
+    },
+    {
+     "last": "GEE-WEST",
+     "first": "Derek",
+     "nat": "CAN"
+    },
+    {
+     "last": "VERONA",
+     "first": "Carlos",
+     "nat": "ESP"
+    },
+    {
+     "last": "SKUJIŅŠ",
+     "first": "Toms",
+     "nat": "LET"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Lotto Intermarché",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "DE LIE",
+     "first": "Arnaud",
+     "nat": "BEL"
+    },
+    {
+     "last": "VAN EETVELT",
+     "first": "Lennert",
+     "nat": "BEL"
+    },
+    {
+     "last": "ZIMMERMANN",
+     "first": "Georg",
+     "nat": "ALL"
+    },
+    {
+     "last": "ARTZ",
+     "first": "Huub",
+     "nat": "P-B"
+    },
+    {
+     "last": "BERCKMOES",
+     "first": "Jenno",
+     "nat": "BEL"
+    },
+    {
+     "last": "SLOCK",
+     "first": "Liam",
+     "nat": "BEL"
+    },
+    {
+     "last": "CRAPS",
+     "first": "Lars",
+     "nat": "BEL"
+    },
+    {
+     "last": "VEISTROFFER",
+     "first": "Baptiste",
+     "nat": "FRA"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Movistar Team",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "UIJTDEBROEKS",
+     "first": "Cian",
+     "nat": "BEL"
+    },
+    {
+     "last": "GARCÍA PIERNA",
+     "first": "Raúl",
+     "nat": "ESP"
+    },
+    {
+     "last": "CASTRILLO",
+     "first": "Pablo",
+     "nat": "ESP"
+    },
+    {
+     "last": "RUBIO",
+     "first": "Einer",
+     "nat": "COL"
+    },
+    {
+     "last": "ROMO",
+     "first": "Javier",
+     "nat": "ESP"
+    },
+    {
+     "last": "OLIVEIRA",
+     "first": "Nelson",
+     "nat": "POR"
+    },
+    {
+     "last": "CEPEDA",
+     "first": "Jefferson Alveiro",
+     "nat": "EQU"
+    },
+    {
+     "last": "HESSMANN",
+     "first": "Michel",
+     "nat": "ALL"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "NSN Cycling Team",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "GIRMAY",
+     "first": "Biniam",
+     "nat": "ERY"
+    },
+    {
+     "last": "STEWART",
+     "first": "Jake",
+     "nat": "GBR"
+    },
+    {
+     "last": "ASKEY",
+     "first": "Lewis",
+     "nat": "GBR"
+    },
+    {
+     "last": "NEILANDS",
+     "first": "Krists",
+     "nat": "LET"
+    },
+    {
+     "last": "FRIGO",
+     "first": "Marco",
+     "nat": "ITA"
+    },
+    {
+     "last": "LOUVEL",
+     "first": "Matis",
+     "nat": "FRA"
+    },
+    {
+     "last": "BENNETT",
+     "first": "George",
+     "nat": "NZ"
+    },
+    {
+     "last": "VAN ASBROECK",
+     "first": "Tom",
+     "nat": "BEL"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Red Bull - BORA - hansgrohe",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "VAN DIJKE",
+     "first": "Tim",
+     "nat": "P-B"
+    },
+    {
+     "last": "EVENEPOEL",
+     "first": "Remco",
+     "nat": "BEL"
+    },
+    {
+     "last": "DENZ",
+     "first": "Nico",
+     "nat": "ALL"
+    },
+    {
+     "last": "LIPOWITZ",
+     "first": "Florian",
+     "nat": "ALL"
+    },
+    {
+     "last": "CATTANEO",
+     "first": "Mattia",
+     "nat": "ITA"
+    },
+    {
+     "last": "TRATNIK",
+     "first": "Jan",
+     "nat": "SLO"
+    },
+    {
+     "last": "VAN GILS",
+     "first": "Maxim",
+     "nat": "BEL"
+    },
+    {
+     "last": "HINDLEY",
+     "first": "Jai",
+     "nat": "AUS"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Soudal Quick-Step",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "PARET-PEINTRE",
+     "first": "Valentin",
+     "nat": "FRA"
+    },
+    {
+     "last": "MERLIER",
+     "first": "Tim",
+     "nat": "BEL"
+    },
+    {
+     "last": "EENKHOORN",
+     "first": "Pascal",
+     "nat": "P-B"
+    },
+    {
+     "last": "STUYVEN",
+     "first": "Jasper",
+     "nat": "BEL"
+    },
+    {
+     "last": "VAN BAARLE",
+     "first": "Dylan",
+     "nat": "P-B"
+    },
+    {
+     "last": "VAN LERBERGHE",
+     "first": "Bert",
+     "nat": "BEL"
+    },
+    {
+     "last": "VAN WILDER",
+     "first": "Ilan",
+     "nat": "BEL"
+    },
+    {
+     "last": "VERVAEKE",
+     "first": "Louis",
+     "nat": "BEL"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Team Jayco AlUla",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "MATTHEWS",
+     "first": "Michael",
+     "nat": "AUS"
+    },
+    {
+     "last": "PLAPP",
+     "first": "Luke",
+     "nat": "AUS"
+    },
+    {
+     "last": "ACKERMANN",
+     "first": "Pascal",
+     "nat": "ALL"
+    },
+    {
+     "last": "O'CONNOR",
+     "first": "Ben",
+     "nat": "AUS"
+    },
+    {
+     "last": "SCHMID",
+     "first": "Mauro",
+     "nat": "SUI"
+    },
+    {
+     "last": "O'BRIEN",
+     "first": "Kelland",
+     "nat": "AUS"
+    },
+    {
+     "last": "ENGELHARDT",
+     "first": "Felix",
+     "nat": "ALL"
+    },
+    {
+     "last": "DURBRIDGE",
+     "first": "Luke",
+     "nat": "AUS"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Team Picnic PostNL",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "BITTNER",
+     "first": "Pavel",
+     "nat": "TCH"
+    },
+    {
+     "last": "BARGUIL",
+     "first": "Warren",
+     "nat": "FRA"
+    },
+    {
+     "last": "VAN DEN BROEK",
+     "first": "Frank",
+     "nat": "P-B"
+    },
+    {
+     "last": "DHONDT",
+     "first": "Robbe",
+     "nat": "BEL"
+    },
+    {
+     "last": "VAN DEN BERG",
+     "first": "Julius",
+     "nat": "P-B"
+    },
+    {
+     "last": "MÄRKL",
+     "first": "Niklas",
+     "nat": "ALL"
+    },
+    {
+     "last": "BIESTERBOS",
+     "first": "Frits",
+     "nat": "P-B"
+    },
+    {
+     "last": "DEGENKOLB",
+     "first": "John",
+     "nat": "ALL"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Team Visma | Lease a Bike",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "CAMPENAERTS",
+     "first": "Victor",
+     "nat": "BEL"
+    },
+    {
+     "last": "AFFINI",
+     "first": "Edoardo",
+     "nat": "ITA"
+    },
+    {
+     "last": "HAGENES",
+     "first": "Per Strand",
+     "nat": "NOR"
+    },
+    {
+     "last": "JORGENSON",
+     "first": "Matteo",
+     "nat": "É-U"
+    },
+    {
+     "last": "KUSS",
+     "first": "Sepp",
+     "nat": "É-U"
+    },
+    {
+     "last": "ARMIRAIL",
+     "first": "Bruno",
+     "nat": "FRA"
+    },
+    {
+     "last": "PIGANZOLI",
+     "first": "Davide",
+     "nat": "ITA"
+    },
+    {
+     "last": "VINGEGAARD",
+     "first": "Jonas",
+     "nat": "DAN"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Uno-X Mobility",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "CORT",
+     "first": "Magnus",
+     "nat": "DAN"
+    },
+    {
+     "last": "JOHANNESSEN",
+     "first": "Tobias Halland",
+     "nat": "NOR"
+    },
+    {
+     "last": "SKAARSETH",
+     "first": "Anders",
+     "nat": "NOR"
+    },
+    {
+     "last": "WÆRENSKJOLD",
+     "first": "Søren",
+     "nat": "NOR"
+    },
+    {
+     "last": "CHARMIG",
+     "first": "Anthon",
+     "nat": "DAN"
+    },
+    {
+     "last": "ABRAHAMSEN",
+     "first": "Jonas",
+     "nat": "NOR"
+    },
+    {
+     "last": "TRÆEN",
+     "first": "Torstein",
+     "nat": "NOR"
+    },
+    {
+     "last": "JOHANNESSEN",
+     "first": "Anders Halland",
+     "nat": "NOR"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "XDS Astana Team",
+   "type": "WT",
+   "riders": [
+    {
+     "last": "TEUNISSEN",
+     "first": "Mike",
+     "nat": "P-B"
+    },
+    {
+     "last": "HIGUITA",
+     "first": "Sergio",
+     "nat": "COL"
+    },
+    {
+     "last": "TEJADA",
+     "first": "Harold",
+     "nat": "COL"
+    },
+    {
+     "last": "KANTER",
+     "first": "Max",
+     "nat": "ALL"
+    },
+    {
+     "last": "VINOKUROV",
+     "first": "Nicolas",
+     "nat": "KAZ"
+    },
+    {
+     "last": "BALLERINI",
+     "first": "Davide",
+     "nat": "ITA"
+    },
+    {
+     "last": "GATE",
+     "first": "Aaron",
+     "nat": "N-Z"
+    },
+    {
+     "last": "VELASCO",
+     "first": "Simone",
+     "nat": "ITA"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Cofidis",
+   "type": "PRT",
+   "riders": [
+    {
+     "last": "ALLEGAERT",
+     "first": "Piet",
+     "nat": "BEL"
+    },
+    {
+     "last": "BIERMANS",
+     "first": "Jenthe",
+     "nat": "BEL"
+    },
+    {
+     "last": "FRETIN",
+     "first": "Milan",
+     "nat": "BEL"
+    },
+    {
+     "last": "KIRSCH",
+     "first": "Alex",
+     "nat": "LUX"
+    },
+    {
+     "last": "PAGE",
+     "first": "Hugo",
+     "nat": "FRA"
+    },
+    {
+     "last": "ARANBURU",
+     "first": "Alex",
+     "nat": "ESP"
+    },
+    {
+     "last": "THOMAS",
+     "first": "Benjamin",
+     "nat": "FRA"
+    },
+    {
+     "last": "IZAGIRRE",
+     "first": "Ion",
+     "nat": "ESP"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Tudor Pro Cycling Team",
+   "type": "PRT",
+   "riders": [
+    {
+     "last": "ALAPHILIPPE",
+     "first": "Julian",
+     "nat": "FRA"
+    },
+    {
+     "last": "TRENTIN",
+     "first": "Matteo",
+     "nat": "ITA"
+    },
+    {
+     "last": "STORER",
+     "first": "Michael",
+     "nat": "AUS"
+    },
+    {
+     "last": "PLUIMERS",
+     "first": "Rick",
+     "nat": "P-B"
+    },
+    {
+     "last": "DE KLEIJN",
+     "first": "Arvid",
+     "nat": "P-B"
+    },
+    {
+     "last": "HALLER",
+     "first": "Marco",
+     "nat": "AUT"
+    },
+    {
+     "last": "HIRSCHI",
+     "first": "Marc",
+     "nat": "SUI"
+    },
+    {
+     "last": "VOISARD",
+     "first": "Yannis",
+     "nat": "SUI"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "TotalEnergies",
+   "type": "PRT",
+   "riders": [
+    {
+     "last": "JEGAT",
+     "first": "Jordan",
+     "nat": "FRA"
+    },
+    {
+     "last": "DELETTRE",
+     "first": "Alexandre",
+     "nat": "FRA"
+    },
+    {
+     "last": "TURGIS",
+     "first": "Anthony",
+     "nat": "FRA"
+    },
+    {
+     "last": "VERCHER",
+     "first": "Mattéo",
+     "nat": "FRA"
+    },
+    {
+     "last": "LE BERRE",
+     "first": "Mathis",
+     "nat": "FRA"
+    },
+    {
+     "last": "BREUILLARD",
+     "first": "Nicolas",
+     "nat": "FRA"
+    },
+    {
+     "last": "DELBOVE",
+     "first": "Joris",
+     "nat": "FRA"
+    },
+    {
+     "last": "GUERNALEC",
+     "first": "Thibault",
+     "nat": "FRA"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Caja Rural - Seguros RGA",
+   "type": "PRT",
+   "riders": [
+    {
+     "last": "MOLENAAR",
+     "first": "Alex",
+     "nat": "P-B"
+    },
+    {
+     "last": "NICOLAU",
+     "first": "Joel",
+     "nat": "ESP"
+    },
+    {
+     "last": "BALDERSTONE",
+     "first": "Abel",
+     "nat": "ESP"
+    },
+    {
+     "last": "BERWICK",
+     "first": "Sebastian",
+     "nat": "AUS"
+    },
+    {
+     "last": "GAVIRIA",
+     "first": "Fernando",
+     "nat": "COL"
+    },
+    {
+     "last": "OLDANI",
+     "first": "Stefano",
+     "nat": "ITA"
+    },
+    {
+     "last": "OTRUBA",
+     "first": "Jakub",
+     "nat": "RTC"
+    },
+    {
+     "last": "PARRA",
+     "first": "José Félix",
+     "nat": "ESP"
+    }
+   ],
+   "count": 8
+  },
+  {
+   "team": "Pinarello Q36.5 Pro Cycling Team",
+   "type": "PRT",
+   "riders": [
+    {
+     "last": "PIDCOCK",
+     "first": "Tom",
+     "nat": "GBR"
+    },
+    {
+     "last": "WRIGHT",
+     "first": "Fred",
+     "nat": "GBR"
+    },
+    {
+     "last": "HERMANS",
+     "first": "Quinten",
+     "nat": "BEL"
+    }
+   ],
+   "count": 3
+  }
+ ]
+}
