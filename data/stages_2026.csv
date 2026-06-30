@@ -1,0 +1,22 @@
+no,name,type,distance_km,mountain,summit
+1,Barcelona - Barcelona (TTT),ttt,19.7,0,0
+2,Tarragona - Barcelona,flat,178,0,0
+3,Granollers - Les Angles,mtn,190,70,1
+4,Carcassonne - Foix,hilly,185,40,0
+5,Lannemezan - Pau,flat,165,0,0
+6,Pau - Gavarnie-Gedre,mtn,180,85,1
+7,Hagetmau - Bordeaux,flat,170,0,0
+8,Perigueux - Bergerac,flat,175,0,0
+9,Malemort - Ussel,hilly,165,45,0
+10,Aurillac - Le Lioran,mtn,170,65,1
+11,Vichy - Nevers,flat,180,0,0
+12,Magny-Cours - Chalon-sur-Saone,flat,190,0,0
+13,Dole - Belfort,hilly,175,50,0
+14,Mulhouse - Le Markstein,mtn,160,70,1
+15,Champagnole - Plateau de Solaison,mtn,185,80,1
+16,Evian-les-Bains - Thonon-les-Bains (ITT),itt,26,0,0
+17,Chambery - Voiron,hilly,170,40,0
+18,Voiron - Orcieres-Merlette,mtn,180,80,1
+19,Gap - Alpe d'Huez,mtn,180,95,1
+20,Le Bourg-d'Oisans - Alpe d'Huez,mtn,110,90,1
+21,Thoiry - Paris,flat,130,0,0
