@@ -8,7 +8,7 @@
 // reproducible in tests; Effect lives only at the I/O edges (see data.ts, main.ts).
 
 import { Data, Effect } from "effect"
-import type { Rider, Stage } from "./domain"
+import type { Rider, Stage, Team } from "./domain"
 
 export class TeamSelectError extends Data.TaggedError("TeamSelectError")<{
   readonly missing: ReadonlyArray<string>
@@ -17,14 +17,15 @@ export class TeamSelectError extends Data.TaggedError("TeamSelectError")<{
 export interface RiderResult {
   readonly rider: Rider
   readonly totalLoss: number // seconds behind a virtual reference (lower = better)
+  readonly own: boolean // true = your drafted squad, false = peloton
 }
 
 export interface RaceResult {
-  readonly standings: ReadonlyArray<RiderResult> // your squad, ascending by loss
+  readonly standings: ReadonlyArray<RiderResult> // your squad + peloton, ascending by loss
   readonly teamBest: RiderResult // your best-placed rider = your GC result
-  readonly benchmarkLoss: number // the field favourite's loss
+  readonly fieldBest: RiderResult // the peloton's best-placed rider
   readonly wonYellow: boolean
-  readonly marginSec: number // benchmark - teamBest (positive = you win the jersey)
+  readonly marginSec: number // fieldBest - teamBest (positive = you win the jersey)
 }
 
 // Tuning constants — rough, to be calibrated once real ratings land.
@@ -90,22 +91,66 @@ export function simulateRider(
 const avg = (xs: ReadonlyArray<number>): number =>
   xs.length === 0 ? 0 : xs.reduce((a, b) => a + b, 0) / xs.length
 
+const minBy = (xs: ReadonlyArray<RiderResult>): RiderResult =>
+  xs.reduce((a, b) => (b.totalLoss < a.totalLoss ? b : a))
+
+/** Simulate one squad; teamTT (used on TTT stages) is the squad's average tt. */
+function simulateSquad(
+  riders: ReadonlyArray<Rider>,
+  stages: ReadonlyArray<Stage>,
+  rng: Rng,
+  own: boolean,
+): RiderResult[] {
+  const teamTT = avg(riders.map((r) => r.tt))
+  return riders.map((r) => ({ rider: r, totalLoss: simulateRider(r, stages, teamTT, rng), own }))
+}
+
 export function simulateRace(
   team: ReadonlyArray<Rider>,
   stages: ReadonlyArray<Stage>,
-  benchmark: Rider,
+  field: ReadonlyArray<Team>,
   rng: Rng,
 ): RaceResult {
-  const teamTT = avg(team.map((r) => r.tt))
-  const standings = team
-    .map((r): RiderResult => ({ rider: r, totalLoss: simulateRider(r, stages, teamTT, rng) }))
-    .sort((a, b) => a.totalLoss - b.totalLoss)
+  const own = simulateSquad(team, stages, rng, true)
+  const peloton = field.flatMap((ft) => simulateSquad(ft.riders, stages, rng, false))
+  const standings = [...own, ...peloton].sort((a, b) => a.totalLoss - b.totalLoss)
 
-  const teamBest = standings[0] ?? { rider: benchmark, totalLoss: Infinity }
-  const benchmarkLoss = simulateRider(benchmark, stages, benchmark.tt, rng)
-  const marginSec = benchmarkLoss - teamBest.totalLoss
+  const teamBest = minBy(own)
+  const fieldBest =
+    peloton.length > 0 ? minBy(peloton) : { rider: teamBest.rider, totalLoss: Infinity, own: false }
+  const marginSec = fieldBest.totalLoss - teamBest.totalLoss
 
-  return { standings, teamBest, benchmarkLoss, wonYellow: marginSec >= 0, marginSec }
+  return { standings, teamBest, fieldBest, wonYellow: marginSec >= 0, marginSec }
+}
+
+/**
+ * Assemble a peloton from the historical pool: shuffle (via rng), take
+ * `teamCount` teams, dropping any rider whose name is in `exclude` (your squad)
+ * or already added — so the field has no duplicate names and never clones your picks.
+ */
+export function buildField(
+  pool: ReadonlyArray<Team>,
+  exclude: ReadonlyArray<string>,
+  teamCount: number,
+  rng: Rng,
+): ReadonlyArray<Team> {
+  const order = pool.map((_, i) => i)
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    ;[order[i], order[j]] = [order[j]!, order[i]!]
+  }
+  const seen = new Set(exclude)
+  const out: Team[] = []
+  for (const i of order) {
+    if (out.length >= teamCount) break
+    const riders = pool[i]!.riders.filter((r) => {
+      if (seen.has(r.name)) return false
+      seen.add(r.name)
+      return true
+    })
+    if (riders.length > 0) out.push({ ...pool[i]!, riders })
+  }
+  return out
 }
 
 /** Normalise for matching: strip diacritics + lowercase ("Pogačar" === "Pogacar"). */
