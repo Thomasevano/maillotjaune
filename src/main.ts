@@ -1,37 +1,26 @@
-// CLI entry — the tracer-bullet loop: load data → pick 8 → simulate → verdict.
+// CLI entry — the tracer-bullet loop: draft a squad → simulate → verdict.
 //
-// Run:  bun run src/main.ts
-// With a custom squad (exactly 8 names, quote spaces):
+// Run:  bun run src/main.ts                → interactive draft across the eras
+// With an explicit squad (exactly 8 names, quote spaces) you skip the draft:
 //   bun run src/main.ts "Eddy Merckx" "Tadej Pogačar" ... (8 total)
 
 import { Console, Effect } from "effect"
-import { loadRiders, loadStages } from "./data"
-import type { Rider } from "./domain"
-import { pickTeam, simulateRace } from "./sim"
+import { loadRiders, loadStages, loadTeams } from "./data"
+import type { Rider, Team } from "./domain"
+import {
+  applyPick,
+  availablePicks,
+  type DraftError,
+  drawPickableTeam,
+  emptyDraft,
+  isComplete,
+  remainingRoles,
+} from "./draft"
+import { buildField, pickTeam, simulateRace } from "./sim"
 
-// MVP scalar adversary: one archetypal field favourite to beat.
-const BENCHMARK: Rider = {
-  name: "Peloton favourite",
-  decade: "2020s",
-  nat: "—",
-  gc: 90,
-  climb: 90,
-  tt: 86,
-  sprint: 40,
-  role: "GC",
-}
-
-// Default squad across eras, used when no 8 names are passed.
-const DEFAULT_TEAM = [
-  "Tadej Pogačar",
-  "Jonas Vingegaard",
-  "Eddy Merckx",
-  "Bernard Hinault",
-  "Miguel Indurain",
-  "Marco Pantani",
-  "Fabian Cancellara",
-  "Mark Cavendish",
-]
+// Peloton size: this many real historical teams (~160 riders) sampled across the
+// eras become the field your leader must beat — a full Tour-sized GC, not one rival.
+const FIELD_TEAMS = 20
 
 /** Seconds → "m'ss"" / "ss"" display. */
 const fmt = (sec: number): string => {
@@ -40,34 +29,106 @@ const fmt = (sec: number): string => {
   return mm > 0 ? `${mm}'${String(s % 60).padStart(2, "0")}"` : `${s}"`
 }
 
+/** The real team + edition a rider rode for (falls back to decade for seed riders). */
+const teamLabel = (r: Rider): string => (r.team ? `${r.team} (${r.year})` : `(${r.decade})`)
+
+// ── Interactive draft (the only impure edge; the engine in draft.ts is pure) ──
+
+const ask = (q: string): Effect.Effect<string | null> => Effect.sync(() => prompt(q))
+
+/** Read a 1-based menu choice; loops on bad input, auto-picks first on EOF (non-interactive runs). */
+const readPick = (max: number): Effect.Effect<number> =>
+  Effect.gen(function* () {
+    while (true) {
+      const raw = yield* ask(`  your pick (1–${max}): `)
+      if (raw === null) return 0
+      const n = Number(raw.trim())
+      if (Number.isInteger(n) && n >= 1 && n <= max) return n - 1
+      yield* Console.log("  ↳ enter a number in range")
+    }
+  })
+
+const runDraft = (teams: ReadonlyArray<Team>): Effect.Effect<ReadonlyArray<Rider>, DraftError> =>
+  Effect.gen(function* () {
+    let state = emptyDraft
+    yield* Console.log(`\n🎲 DRAFT — pick one rider per team to build an 8-role squad across the eras`)
+    while (!isComplete(state)) {
+      const team = drawPickableTeam(teams, state, Math.random)
+      if (team === null) {
+        yield* Console.log("\n⚠ pool exhausted — could not fill every role")
+        break
+      }
+      const picks = availablePicks(team, state)
+      yield* Console.log(`\n── ${team.name} (${team.year})${team.type ? " · " + team.type : ""}`)
+      yield* Console.log(`   roles still needed: ${remainingRoles(state).join(", ")}`)
+      yield* Console.log(
+        picks
+          .map(
+            (r, i) =>
+              `   ${String(i + 1).padStart(2)}. ${r.name.padEnd(22)} [${r.role}]  gc${r.gc} cl${r.climb} tt${r.tt} sp${r.sprint}`,
+          )
+          .join("\n"),
+      )
+      const chosen = picks[yield* readPick(picks.length)]!
+      state = yield* applyPick(state, chosen)
+      yield* Console.log(`   ✓ ${chosen.name} — ${chosen.role} locked (${state.squad.length}/8)`)
+    }
+    return state.squad
+  })
+
+// ── Program ───────────────────────────────────────────────────────────────────
+
 const program = Effect.gen(function* () {
   const stages = yield* loadStages
-  const pool = yield* loadRiders
-
   const args = process.argv.slice(2)
-  const names = args.length === 8 ? args : DEFAULT_TEAM
-  const team = yield* pickTeam(pool, names)
+  const pool = yield* loadTeams
 
-  const result = simulateRace(team, stages, BENCHMARK, Math.random)
+  const squad =
+    args.length === 8 ? yield* pickTeam(yield* loadRiders, args) : yield* runDraft(pool)
+
+  if (squad.length === 0) return // draft aborted before any pick
+
+  const field = buildField(pool, squad.map((r) => r.name), FIELD_TEAMS, Math.random)
+  const result = simulateRace(squad, stages, field, Math.random)
+
+  const board = result.standings
+  const total = board.length
+  const winnerLoss = board[0]!.totalLoss
+  const leaderRank = board.indexOf(result.teamBest) + 1
 
   yield* Console.log(`\n🟡 maillotjaune — Tour de France 2026 sim`)
-  yield* Console.log(`   ${stages.length} stages · scalar adversary (GC ${BENCHMARK.gc})\n`)
-  yield* Console.log(`Your squad — final GC:`)
+  yield* Console.log(
+    `   ${stages.length} stages · ${total} riders (you + a ${total - squad.length}-rider peloton across the eras)\n`,
+  )
+  yield* Console.log(`Final GC:`)
 
+  const TOP = 12
   let pos = 1
-  for (const st of result.standings) {
-    const tag = st === result.teamBest ? "  ← your leader" : ""
+  for (const st of board.slice(0, TOP)) {
+    const tag = st === result.teamBest ? "  ← your leader" : st.own ? "  ← you" : ""
+    const gap = pos === 1 ? "—" : `+${fmt(st.totalLoss - winnerLoss)}`
+    const jersey = pos === 1 ? "🟡" : "  "
     yield* Console.log(
-      `  ${String(pos).padStart(2)}. ${st.rider.name} (${st.rider.decade}) +${fmt(st.totalLoss)}${tag}`,
+      `  ${jersey} ${String(pos).padStart(3)}. ${st.rider.name} — ${teamLabel(st.rider)}  ${gap}${tag}`,
     )
     pos++
+  }
+  if (leaderRank > TOP) {
+    yield* Console.log(`       …`)
+    yield* Console.log(
+      `   ${String(leaderRank).padStart(3)}. ${result.teamBest.rider.name} — ${teamLabel(result.teamBest.rider)}  +${fmt(result.teamBest.totalLoss - winnerLoss)}  ← your leader`,
+    )
   }
 
   yield* Console.log("")
   if (result.wonYellow) {
-    yield* Console.log(`🏆 MAILLOT JAUNE — your leader beat the field by ${fmt(result.marginSec)}`)
+    yield* Console.log(
+      `🏆 MAILLOT JAUNE — ${result.teamBest.rider.name} wins by ${fmt(result.marginSec)} (1st of ${total})`,
+    )
   } else {
-    yield* Console.log(`❌ No yellow — ${fmt(result.marginSec)} behind the field favourite`)
+    yield* Console.log(
+      `❌ No yellow — ${result.teamBest.rider.name} is #${leaderRank} of ${total}, ${fmt(result.marginSec)} behind the leader`,
+    )
   }
   yield* Console.log("")
 })
@@ -77,6 +138,7 @@ Effect.runPromise(
     Effect.catchTags({
       DataLoadError: (e) => Console.error(`✗ data load failed (${e.file}): ${e.reason}`),
       TeamSelectError: (e) => Console.error(`✗ unknown rider(s): ${e.missing.join(", ")}`),
+      DraftError: (e) => Console.error(`✗ invalid pick (${e.reason}): ${e.rider}`),
     }),
   ),
 )
