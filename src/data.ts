@@ -3,7 +3,7 @@
 // MVP uses static committed CSVs; live PCS scraping is a later phase.
 
 import { Data, Effect } from "effect"
-import type { Rider, Role, Stage, StageType } from "./domain"
+import type { Rider, Role, Stage, StageType, Team } from "./domain"
 
 export class DataLoadError extends Data.TaggedError("DataLoadError")<{
   readonly file: string
@@ -53,7 +53,24 @@ export const loadRiders: Effect.Effect<ReadonlyArray<Rider>, DataLoadError> = re
       climb: Number(c[4] ?? 0),
       tt: Number(c[5] ?? 0),
       sprint: Number(c[6] ?? 0),
+      hills: 0, // seed CSV predates the PCS hills/oneday axes
+      oneday: 0,
+      year: 0, // seed riders aren't tied to a specific edition/team
+      team: "",
       role: (c[7] ?? "GC") as Role,
     })),
+  ),
+)
+
+/** Load the scraped historical Tour teams (real rosters + ratings) the draft draws from. */
+export const loadTeams: Effect.Effect<ReadonlyArray<Team>, DataLoadError> = Effect.tryPromise({
+  try: () => Bun.file("data/tdf_teams.json").text(),
+  catch: (e) => new DataLoadError({ file: "data/tdf_teams.json", reason: String(e) }),
+}).pipe(
+  Effect.flatMap((txt) =>
+    Effect.try({
+      try: () => JSON.parse(txt) as ReadonlyArray<Team>,
+      catch: (e) => new DataLoadError({ file: "data/tdf_teams.json", reason: String(e) }),
+    }),
   ),
 )
