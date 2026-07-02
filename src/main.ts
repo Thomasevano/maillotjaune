@@ -23,6 +23,9 @@ import { buildField, pickTeam, simulateRace } from "./sim"
 // eras become the field your leader must beat — a full Tour-sized GC, not one rival.
 const FIELD_TEAMS = 20
 
+// How many times the user may skip a drawn team and draw another during a draft.
+const REROLLS = 2
+
 /** Seconds → "m'ss"" / "ss"" display. */
 const fmt = (sec: number): string => {
   const s = Math.round(Math.abs(sec))
@@ -46,22 +49,31 @@ const renderSquad = (state: DraftState): string => {
 
 const ask = (q: string): Effect.Effect<string | null> => Effect.sync(() => prompt(q))
 
-/** Read a 1-based menu choice; loops on bad input, auto-picks first on EOF (non-interactive runs). */
-const readPick = (max: number): Effect.Effect<number> =>
+/**
+ * Read a draft choice: a 1-based pick index, or "reroll" when the user enters 'r'
+ * and rerolls remain. Loops on bad input; auto-picks first on EOF (non-interactive runs).
+ */
+const readChoice = (max: number, rerolls: number): Effect.Effect<number | "reroll"> =>
   Effect.gen(function* () {
     while (true) {
-      const raw = yield* ask(`  your pick (1–${max}): `)
+      const rr = rerolls > 0 ? ` or 'r' to reroll (${rerolls} left)` : ""
+      const raw = yield* ask(`  your pick (1–${max}${rr}): `)
       if (raw === null) return 0
-      const n = Number(raw.trim())
+      const s = raw.trim().toLowerCase()
+      if (s === "r" && rerolls > 0) return "reroll"
+      const n = Number(s)
       if (Number.isInteger(n) && n >= 1 && n <= max) return n - 1
-      yield* Console.log("  ↳ enter a number in range")
+      yield* Console.log(`  ↳ enter a number in range${rerolls > 0 ? " or 'r' to reroll" : ""}`)
     }
   })
 
 const runDraft = (teams: ReadonlyArray<Team>): Effect.Effect<ReadonlyArray<Rider>, DraftError> =>
   Effect.gen(function* () {
     let state = emptyDraft
-    yield* Console.log(`\n🎲 DRAFT — pick one rider per team to build an 8-role squad across the eras`)
+    let rerolls = REROLLS
+    yield* Console.log(
+      `\n🎲 DRAFT — pick one rider per team to build an 8-role squad across the eras (${REROLLS} rerolls)`,
+    )
     while (!isComplete(state)) {
       yield* Console.log(`\n📋 your squad (${state.squad.length}/${ALL_ROLES.length}):`)
       yield* Console.log(renderSquad(state))
@@ -80,7 +92,13 @@ const runDraft = (teams: ReadonlyArray<Team>): Effect.Effect<ReadonlyArray<Rider
           )
           .join("\n"),
       )
-      const chosen = picks[yield* readPick(picks.length)]!
+      const choice = yield* readChoice(picks.length, rerolls)
+      if (choice === "reroll") {
+        rerolls--
+        yield* Console.log(`   ↻ rerolled — drawing another team (${rerolls} left)`)
+        continue
+      }
+      const chosen = picks[choice]!
       state = yield* applyPick(state, chosen)
       yield* Console.log(`   ✓ ${chosen.name} — ${chosen.role} locked (${state.squad.length}/8)`)
     }
