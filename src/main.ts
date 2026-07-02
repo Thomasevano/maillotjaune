@@ -8,13 +8,14 @@ import { Console, Effect } from "effect"
 import { loadRiders, loadStages, loadTeams } from "./data"
 import type { Rider, Team } from "./domain"
 import {
+  ALL_ROLES,
   applyPick,
   availablePicks,
   type DraftError,
+  type DraftState,
   drawPickableTeam,
   emptyDraft,
   isComplete,
-  remainingRoles,
 } from "./draft"
 import { buildField, pickTeam, simulateRace } from "./sim"
 
@@ -31,6 +32,15 @@ const fmt = (sec: number): string => {
 
 /** The real team + edition a rider rode for (falls back to decade for seed riders). */
 const teamLabel = (r: Rider): string => (r.team ? `${r.team} (${r.year})` : `(${r.decade})`)
+
+/** The current squad as an 8-slot roster: filled roles show the rider, empty ones a dash. */
+const renderSquad = (state: DraftState): string => {
+  const byRole = new Map(state.squad.map((r) => [r.role, r]))
+  return ALL_ROLES.map((role) => {
+    const r = byRole.get(role)
+    return r ? `   ✓ ${role.padEnd(11)} ${r.name} — ${teamLabel(r)}` : `   · ${role.padEnd(11)} —`
+  }).join("\n")
+}
 
 // ── Interactive draft (the only impure edge; the engine in draft.ts is pure) ──
 
@@ -53,14 +63,15 @@ const runDraft = (teams: ReadonlyArray<Team>): Effect.Effect<ReadonlyArray<Rider
     let state = emptyDraft
     yield* Console.log(`\n🎲 DRAFT — pick one rider per team to build an 8-role squad across the eras`)
     while (!isComplete(state)) {
+      yield* Console.log(`\n📋 your squad (${state.squad.length}/${ALL_ROLES.length}):`)
+      yield* Console.log(renderSquad(state))
       const team = drawPickableTeam(teams, state, Math.random)
       if (team === null) {
         yield* Console.log("\n⚠ pool exhausted — could not fill every role")
         break
       }
       const picks = availablePicks(team, state)
-      yield* Console.log(`\n── ${team.name} (${team.year})${team.type ? " · " + team.type : ""}`)
-      yield* Console.log(`   roles still needed: ${remainingRoles(state).join(", ")}`)
+      yield* Console.log(`\n── pick from ${team.name} (${team.year})${team.type ? " · " + team.type : ""}`)
       yield* Console.log(
         picks
           .map(
