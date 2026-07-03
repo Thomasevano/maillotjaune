@@ -28,6 +28,7 @@ const REROLLS = 2
 
 /** Seconds → "m'ss"" / "ss"" display. */
 const fmt = (sec: number): string => {
+  if (!Number.isFinite(sec)) return "∞" // e.g. an Infinity margin against an empty peloton
   const s = Math.round(Math.abs(sec))
   const mm = Math.floor(s / 60)
   return mm > 0 ? `${mm}'${String(s % 60).padStart(2, "0")}"` : `${s}"`
@@ -150,7 +151,13 @@ const program = Effect.gen(function* () {
   }
 
   yield* Console.log("")
-  if (result.wonYellow) {
+  if (!Number.isFinite(result.marginSec)) {
+    // Empty peloton (unreachable with the real dataset, but buildField can return
+    // no riders): fieldBest is Infinity, so skip the margin maths and its NaN.
+    yield* Console.log(
+      `🏁 Solo — no peloton to race; ${result.teamBest.rider.name} took an uncontested yellow`,
+    )
+  } else if (result.wonYellow) {
     yield* Console.log(
       `🏆 MAILLOT JAUNE — ${result.teamBest.rider.name} wins by ${fmt(result.marginSec)} (1st of ${total})`,
     )
