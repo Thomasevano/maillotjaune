@@ -88,7 +88,7 @@ const runDraft = (teams: ReadonlyArray<Team>): Effect.Effect<ReadonlyArray<Rider
         picks
           .map(
             (r, i) =>
-              `   ${String(i + 1).padStart(2)}. ${r.name.padEnd(22)} [${r.role}]  gc${r.gc} cl${r.climb} tt${r.tt} sp${r.sprint}`,
+              `   ${String(i + 1).padStart(2)}. ${r.name.padEnd(22)} [${r.role}]  gc${r.gc} cl${r.climb} tt${r.tt} sp${r.sprint} hi${r.hills} od${r.oneday}`,
           )
           .join("\n"),
       )

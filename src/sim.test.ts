@@ -111,3 +111,51 @@ test("same seed reproduces the same race", () => {
     b.standings.map((s) => [s.rider.name, s.totalLoss]),
   )
 })
+
+// ── role effects (every draft role now moves the result) ────────────────────────
+// The leader sits at index 0 so its noise draws are position-stable: with the
+// same seed, only the role under test differs between the two squads.
+
+const rivals = [team("Rivals", [rider("z", { gc: 1 })])]
+
+test("a domestique shaves time off the squad's mountains", () => {
+  const stages: ReadonlyArray<Stage> = [
+    { no: 1, name: "mtn", type: "mtn", distanceKm: 180, mountain: 85, summit: true },
+  ]
+  const leader = rider("Leader", { role: "Climber", climb: 85, gc: 80 })
+  const dom = rider("Dom", { role: "Domestique", climb: 70, gc: 65 })
+  const alone = simulateRace([leader], stages, rivals, mulberry32(5)).teamBest.totalLoss
+  const helped = simulateRace([leader, dom], stages, rivals, mulberry32(5)).teamBest.totalLoss
+  expect(helped).toBeLessThan(alone)
+})
+
+test("a sprint train shelters the leader from flat crosswinds", () => {
+  const stages: ReadonlyArray<Stage> = [
+    { no: 1, name: "flat", type: "flat", distanceKm: 180, mountain: 0, summit: false },
+    { no: 2, name: "flat", type: "flat", distanceKm: 180, mountain: 0, summit: false },
+  ]
+  const leader = rider("Leader", { role: "GC", gc: 85 })
+  const noTrain = simulateRace([leader], stages, rivals, mulberry32(6)).teamBest.totalLoss
+  const withTrain = simulateRace(
+    [
+      leader,
+      rider("Sprinter", { role: "Sprinter", sprint: 100 }),
+      rider("LeadOut", { role: "LeadOut", sprint: 100 }),
+    ],
+    stages,
+    rivals,
+    mulberry32(6),
+  ).teamBest.totalLoss
+  expect(withTrain).toBeLessThan(noTrain)
+})
+
+test("a puncheur loses less on hilly stages than a pure sprinter", () => {
+  const stages: ReadonlyArray<Stage> = [
+    { no: 1, name: "hilly", type: "hilly", distanceKm: 185, mountain: 45, summit: false },
+  ]
+  const punch = rider("Punch", { role: "Puncheur", hills: 90, oneday: 85 })
+  const fast = rider("Fast", { role: "Sprinter", hills: 20, oneday: 15 })
+  const pLoss = simulateRace([punch], stages, rivals, mulberry32(8)).teamBest.totalLoss
+  const sLoss = simulateRace([fast], stages, rivals, mulberry32(8)).teamBest.totalLoss
+  expect(pLoss).toBeLessThan(sLoss)
+})

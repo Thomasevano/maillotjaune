@@ -8,7 +8,7 @@
 // reproducible in tests; Effect lives only at the I/O edges (see data.ts, main.ts).
 
 import { Data, Effect } from "effect"
-import type { Rider, Stage, Team } from "./domain"
+import type { Rider, Role, Stage, Team } from "./domain"
 
 export class TeamSelectError extends Data.TaggedError("TeamSelectError")<{
   readonly missing: ReadonlyArray<string>
@@ -32,6 +32,9 @@ export interface RaceResult {
 const MTN_K = 1.4
 const ITT_K = 1.1
 const TTT_K = 0.8
+const HILLY_K = 0.6 // hilly stages open small gaps, decided by punch (hills + oneday)
+const CROSS_K = 5 // sec/flat-stage a leader risks in crosswinds with no sprint train
+const MAX_MTN_RELIEF = 0.2 // strong domestiques shave up to 20% off the squad's climbs
 
 export type Rng = () => number // uniform [0, 1)
 
@@ -47,16 +50,26 @@ function stageLoss(
   s: Stage,
   teamTT: number,
   fatigue: number,
+  support: Support,
   rng: Rng,
 ): number {
   switch (s.type) {
     case "flat":
-    case "hilly":
-      return 0 // peloton together → no GC gap (MVP insight)
+      // The GC peloton finishes together — unless the leader has no sprint train
+      // to shelter him from crosswind splits. A strong train nullifies the day.
+      return CROSS_K * (1 - support.flatShelter)
+    case "hilly": {
+      // Puncheurs & one-day riders (hills/oneday) animate the hills, taking small
+      // gaps that pure climbers/sprinters concede. This is where those axes bite.
+      const punch = 0.6 * r.hills + 0.4 * r.oneday
+      const base = s.mountain * HILLY_K * (1 - punch / 100)
+      return Math.max(0, base * (1 + fatigue) + noise(rng, 3))
+    }
     case "mtn": {
       const cap = mtnCapability(r)
       const summit = s.summit ? 1.3 : 1
-      const base = s.mountain * MTN_K * (1 - cap / 100) * summit
+      // Domestiques pace the squad uphill, shaving mtnRelief off the raw loss.
+      const base = s.mountain * MTN_K * (1 - cap / 100) * summit * (1 - support.mtnRelief)
       return Math.max(0, base * (1 + fatigue) + noise(rng, 6))
     }
     case "itt": {
@@ -76,13 +89,14 @@ export function simulateRider(
   r: Rider,
   stages: ReadonlyArray<Stage>,
   teamTT: number,
+  support: Support,
   rng: Rng,
 ): number {
   let total = 0
   let hard = 0 // count of GC-relevant stages already raced (fatigue proxy)
   for (const s of stages) {
     const fatigue = hard * 0.04 * (1 - r.gc / 100) // stamina comes from GC engine
-    total += stageLoss(r, s, teamTT, fatigue, rng)
+    total += stageLoss(r, s, teamTT, fatigue, support, rng)
     if (s.type === "mtn" || s.type === "itt") hard++
   }
   return total
@@ -94,6 +108,34 @@ const avg = (xs: ReadonlyArray<number>): number =>
 const minBy = (xs: ReadonlyArray<RiderResult>): RiderResult =>
   xs.reduce((a, b) => (b.totalLoss < a.totalLoss ? b : a))
 
+// ── Role model ──────────────────────────────────────────────────────────────
+// Every draft role earns its place. Leaders race for their own GC time (GC &
+// Climber in the mountains, TT in the ITT, Puncheur on the hills, AllRounder
+// everywhere). The two support roles help the squad's leader instead: a
+// Domestique paces him uphill, and a sprint train (Sprinter + LeadOut) shelters
+// him from crosswind splits on the flat.
+const MTN_SUPPORT: ReadonlyArray<Role> = ["Domestique"]
+const FLAT_SUPPORT: ReadonlyArray<Role> = ["Sprinter", "LeadOut"]
+
+interface Support {
+  readonly mtnRelief: number // 0..MAX_MTN_RELIEF — fraction shaved off mountain losses
+  readonly flatShelter: number // 0..1 — how fully the sprint train nullifies crosswinds
+}
+
+/**
+ * The support a squad gives its leader. Uses the AVERAGE quality of each support
+ * group (not the sum), so a one-per-role draft squad isn't swamped by real
+ * rosters that happen to carry several domestiques — you're rewarded for the
+ * quality of your support picks, not a depth you can't match.
+ */
+const squadSupport = (riders: ReadonlyArray<Rider>): Support => {
+  const inGroup = (g: ReadonlyArray<Role>): ReadonlyArray<Rider> =>
+    riders.filter((r) => g.includes(r.role))
+  const mtnRelief = MAX_MTN_RELIEF * (avg(inGroup(MTN_SUPPORT).map(mtnCapability)) / 100)
+  const flatShelter = avg(inGroup(FLAT_SUPPORT).map((r) => r.sprint)) / 100
+  return { mtnRelief, flatShelter }
+}
+
 /** Simulate one squad; teamTT (used on TTT stages) is the squad's average tt. */
 function simulateSquad(
   riders: ReadonlyArray<Rider>,
@@ -102,7 +144,12 @@ function simulateSquad(
   own: boolean,
 ): RiderResult[] {
   const teamTT = avg(riders.map((r) => r.tt))
-  return riders.map((r) => ({ rider: r, totalLoss: simulateRider(r, stages, teamTT, rng), own }))
+  const support = squadSupport(riders)
+  return riders.map((r) => ({
+    rider: r,
+    totalLoss: simulateRider(r, stages, teamTT, support, rng),
+    own,
+  }))
 }
 
 export function simulateRace(
