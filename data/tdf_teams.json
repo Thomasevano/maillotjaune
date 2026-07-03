@@ -27277,5 +27277,350 @@
     "role": "TT"
    }
   ]
+ },
+ {
+  "year": 2026,
+  "name": "UAE Team Emirates - XRG",
+  "type": "WT",
+  "riders": [
+   {"name":"Tadej Pogačar","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"SI","gc":99,"climb":100,"tt":97,"sprint":67,"hills":98,"oneday":100,"role":"Climber"},
+   {"name":"Isaac Del Toro","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"MX","gc":79,"climb":80,"tt":68,"sprint":3,"hills":54,"oneday":71,"role":"Climber"},
+   {"name":"Felix Großschartner","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"AT","gc":87,"climb":78,"tt":87,"sprint":53,"hills":73,"oneday":31,"role":"GC"},
+   {"name":"Brandon Mcnulty","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"US","gc":78,"climb":73,"tt":91,"sprint":23,"hills":52,"oneday":57,"role":"TT"},
+   {"name":"Nils Politt","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"DE","gc":61,"climb":29,"tt":88,"sprint":74,"hills":71,"oneday":80,"role":"TT"},
+   {"name":"Florian Vermeersch","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"BE","gc":26,"climb":15,"tt":65,"sprint":72,"hills":33,"oneday":67,"role":"LeadOut"},
+   {"name":"Tim Wellens","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"BE","gc":95,"climb":86,"tt":89,"sprint":63,"hills":96,"oneday":92,"role":"Puncheur"},
+   {"name":"Adam Yates","decade":"2020s","year":2026,"team":"UAE Team Emirates - XRG","nat":"GB","gc":99,"climb":99,"tt":87,"sprint":32,"hills":87,"oneday":84,"role":"GC"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Team Visma | Lease a Bike",
+  "type": "WT",
+  "riders": [
+   {"name":"Jonas Vingegaard","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"DK","gc":98,"climb":98,"tt":93,"sprint":23,"hills":88,"oneday":18,"role":"GC"},
+   {"name":"Edoardo Affini","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"IT","gc":21,"climb":7,"tt":92,"sprint":52,"hills":6,"oneday":8,"role":"TT"},
+   {"name":"Bruno Armirail","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"FR","gc":51,"climb":52,"tt":91,"sprint":8,"hills":10,"oneday":5,"role":"TT"},
+   {"name":"Victor Campenaerts","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"BE","gc":58,"climb":53,"tt":97,"sprint":54,"hills":55,"oneday":41,"role":"TT"},
+   {"name":"Per Strand Hagenes","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"NO","gc":27,"climb":18,"tt":38,"sprint":57,"hills":17,"oneday":34,"role":"Sprinter"},
+   {"name":"Matteo Jorgenson","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"US","gc":86,"climb":83,"tt":80,"sprint":49,"hills":72,"oneday":57,"role":"GC"},
+   {"name":"Sepp Kuss","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"US","gc":90,"climb":92,"tt":62,"sprint":24,"hills":38,"oneday":13,"role":"Climber"},
+   {"name":"Davide Piganzoli","decade":"2020s","year":2026,"team":"Team Visma | Lease a Bike","nat":"IT","gc":62,"climb":61,"tt":35,"sprint":1,"hills":16,"oneday":20,"role":"GC"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Red Bull - BORA - hansgrohe",
+  "type": "WT",
+  "riders": [
+   {"name":"Remco Evenepoel","decade":"2020s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"BE","gc":95,"climb":96,"tt":98,"sprint":41,"hills":86,"oneday":93,"role":"TT"},
+   {"name":"Mattia Cattaneo","decade":"2020s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"IT","gc":75,"climb":69,"tt":92,"sprint":50,"hills":46,"oneday":39,"role":"TT"},
+   {"name":"Nico Denz","decade":"2020s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"DE","gc":29,"climb":42,"tt":61,"sprint":58,"hills":42,"oneday":23,"role":"TT"},
+   {"name":"Jai Hindley","decade":"2020s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"AU","gc":89,"climb":86,"tt":38,"sprint":9,"hills":46,"oneday":16,"role":"GC"},
+   {"name":"Florian Lipowitz","decade":"2020s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"DE","gc":82,"climb":77,"tt":76,"sprint":5,"hills":25,"oneday":3,"role":"GC"},
+   {"name":"Jan Tratnik","decade":"2010s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"SI","gc":30,"climb":45,"tt":86,"sprint":82,"hills":37,"oneday":49,"role":"TT"},
+   {"name":"Tim Van Dijke","decade":"2020s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"NL","gc":7,"climb":20,"tt":64,"sprint":62,"hills":22,"oneday":26,"role":"TT"},
+   {"name":"Maxim Van Gils","decade":"2020s","year":2026,"team":"Red Bull - BORA - hansgrohe","nat":"BE","gc":22,"climb":66,"tt":29,"sprint":30,"hills":56,"oneday":65,"role":"Climber"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Lidl - Trek",
+  "type": "WT",
+  "riders": [
+   {"name":"Juan Ayuso","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"ES","gc":85,"climb":82,"tt":84,"sprint":11,"hills":53,"oneday":59,"role":"GC"},
+   {"name":"Derek Gee-West","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"CA","gc":65,"climb":69,"tt":79,"sprint":33,"hills":27,"oneday":6,"role":"TT"},
+   {"name":"Mads Pedersen","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"DK","gc":69,"climb":42,"tt":89,"sprint":93,"hills":95,"oneday":94,"role":"Puncheur"},
+   {"name":"Quinn Simmons","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"US","gc":35,"climb":57,"tt":20,"sprint":37,"hills":49,"oneday":46,"role":"Climber"},
+   {"name":"Mattias Skjelmose","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"DK","gc":87,"climb":87,"tt":85,"sprint":42,"hills":79,"oneday":77,"role":"GC"},
+   {"name":"Toms Skujiņš","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"LV","gc":63,"climb":73,"tt":67,"sprint":76,"hills":68,"oneday":87,"role":"AllRounder"},
+   {"name":"Mathias Vacek","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"CZ","gc":48,"climb":43,"tt":80,"sprint":50,"hills":32,"oneday":31,"role":"TT"},
+   {"name":"Carlos Verona","decade":"2020s","year":2026,"team":"Lidl - Trek","nat":"ES","gc":60,"climb":62,"tt":5,"sprint":7,"hills":23,"oneday":22,"role":"Climber"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "EF Education - EasyPost",
+  "type": "WT",
+  "riders": [
+   {"name":"Richard Carapaz","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"EC","gc":90,"climb":91,"tt":64,"sprint":49,"hills":75,"oneday":57,"role":"Climber"},
+   {"name":"Kasper Asgreen","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"DK","gc":54,"climb":54,"tt":94,"sprint":66,"hills":73,"oneday":73,"role":"TT"},
+   {"name":"Alex Baudin","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"FR","gc":47,"climb":58,"tt":35,"sprint":8,"hills":33,"oneday":34,"role":"Climber"},
+   {"name":"Ben Healy","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"IE","gc":55,"climb":74,"tt":73,"sprint":25,"hills":34,"oneday":71,"role":"Climber"},
+   {"name":"Sean Quinn","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"US","gc":19,"climb":42,"tt":36,"sprint":9,"hills":13,"oneday":3,"role":"Domestique"},
+   {"name":"Georg Steinhauser","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"DE","gc":29,"climb":51,"tt":41,"sprint":1,"hills":13,"oneday":13,"role":"Climber"},
+   {"name":"Michael Valgren","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"DK","gc":65,"climb":70,"tt":69,"sprint":43,"hills":85,"oneday":87,"role":"AllRounder"},
+   {"name":"Max Walker","decade":"2020s","year":2026,"team":"EF Education - EasyPost","nat":"GB","gc":5,"climb":5,"tt":56,"sprint":21,"hills":5,"oneday":3,"role":"TT"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Decathlon CMA CGM Team",
+  "type": "WT",
+  "riders": [
+   {"name":"Paul Seixas","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"FR","gc":31,"climb":62,"tt":59,"sprint":4,"hills":8,"oneday":54,"role":"Climber"},
+   {"name":"Tiesj Benoot","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"BE","gc":81,"climb":89,"tt":33,"sprint":80,"hills":96,"oneday":96,"role":"Puncheur"},
+   {"name":"Cees Bol","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"NL","gc":40,"climb":13,"tt":60,"sprint":88,"hills":56,"oneday":55,"role":"Sprinter"},
+   {"name":"Daan Hoole","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"NL","gc":9,"climb":9,"tt":84,"sprint":30,"hills":6,"oneday":15,"role":"TT"},
+   {"name":"Olav Kooij","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"NL","gc":48,"climb":20,"tt":35,"sprint":95,"hills":60,"oneday":71,"role":"Sprinter"},
+   {"name":"Aurélien Paret-peintre","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"FR","gc":78,"climb":75,"tt":55,"sprint":17,"hills":51,"oneday":50,"role":"GC"},
+   {"name":"Nicolas Prodhomme","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"FR","gc":49,"climb":57,"tt":17,"sprint":12,"hills":15,"oneday":16,"role":"Climber"},
+   {"name":"Matthew Riccitello","decade":"2020s","year":2026,"team":"Decathlon CMA CGM Team","nat":"US","gc":63,"climb":69,"tt":46,"sprint":10,"hills":7,"oneday":7,"role":"Climber"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "XDS Astana Team",
+  "type": "WT",
+  "riders": [
+   {"name":"Sergio Higuita","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"CO","gc":86,"climb":87,"tt":44,"sprint":33,"hills":69,"oneday":60,"role":"Climber"},
+   {"name":"Davide Ballerini","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"IT","gc":17,"climb":41,"tt":46,"sprint":81,"hills":77,"oneday":74,"role":"Sprinter"},
+   {"name":"Aaron Gate","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"NZ","gc":51,"climb":30,"tt":72,"sprint":76,"hills":53,"oneday":30,"role":"Sprinter"},
+   {"name":"Max Kanter","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"DE","gc":14,"climb":23,"tt":17,"sprint":91,"hills":60,"oneday":60,"role":"Sprinter"},
+   {"name":"Harold Tejada","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"CO","gc":64,"climb":68,"tt":66,"sprint":10,"hills":52,"oneday":7,"role":"Climber"},
+   {"name":"Mike Teunissen","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"NL","gc":72,"climb":36,"tt":63,"sprint":91,"hills":75,"oneday":83,"role":"Sprinter"},
+   {"name":"Simone Velasco","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"IT","gc":39,"climb":66,"tt":25,"sprint":51,"hills":77,"oneday":78,"role":"AllRounder"},
+   {"name":"Nicolas Vinokurov","decade":"2020s","year":2026,"team":"XDS Astana Team","nat":"KZ","gc":20,"climb":27,"tt":43,"sprint":40,"hills":10,"oneday":6,"role":"Domestique"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Bahrain - Victorious",
+  "type": "WT",
+  "riders": [
+   {"name":"Lenny Martinez","decade":"2020s","year":2026,"team":"Bahrain - Victorious","nat":"FR","gc":70,"climb":81,"tt":58,"sprint":5,"hills":34,"oneday":64,"role":"Climber"},
+   {"name":"Phil Bauhaus","decade":"2020s","year":2026,"team":"Bahrain - Victorious","nat":"DE","gc":18,"climb":0,"tt":2,"sprint":96,"hills":78,"oneday":57,"role":"Sprinter"},
+   {"name":"Damiano Caruso","decade":"2010s","year":2026,"team":"Bahrain - Victorious","nat":"IT","gc":87,"climb":90,"tt":74,"sprint":50,"hills":73,"oneday":37,"role":"Climber"},
+   {"name":"Kamil Gradek","decade":"2020s","year":2026,"team":"Bahrain - Victorious","nat":"PL","gc":40,"climb":4,"tt":78,"sprint":71,"hills":2,"oneday":14,"role":"TT"},
+   {"name":"Robert Stannard","decade":"2020s","year":2026,"team":"Bahrain - Victorious","nat":"AU","gc":13,"climb":47,"tt":30,"sprint":49,"hills":42,"oneday":13,"role":"Domestique"},
+   {"name":"Matej Mohorič","decade":"2020s","year":2026,"team":"Bahrain - Victorious","nat":"SI","gc":85,"climb":75,"tt":64,"sprint":75,"hills":95,"oneday":88,"role":"Puncheur"},
+   {"name":"Antonio Tiberi","decade":"2020s","year":2026,"team":"Bahrain - Victorious","nat":"IT","gc":71,"climb":71,"tt":83,"sprint":4,"hills":54,"oneday":14,"role":"TT"},
+   {"name":"Vlad Van Mechelen","decade":"2020s","year":2026,"team":"Bahrain - Victorious","nat":"BE","gc":5,"climb":16,"tt":34,"sprint":42,"hills":5,"oneday":5,"role":"Domestique"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Netcompany INEOS",
+  "type": "WT",
+  "riders": [
+   {"name":"Egan Bernal","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"CO","gc":91,"climb":90,"tt":67,"sprint":33,"hills":61,"oneday":50,"role":"GC"},
+   {"name":"Thymen Arensman","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"NL","gc":85,"climb":84,"tt":90,"sprint":20,"hills":37,"oneday":2,"role":"TT"},
+   {"name":"Tobias Foss","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"NO","gc":55,"climb":54,"tt":91,"sprint":21,"hills":17,"oneday":6,"role":"TT"},
+   {"name":"Filippo Ganna","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"IT","gc":63,"climb":45,"tt":100,"sprint":68,"hills":62,"oneday":61,"role":"TT"},
+   {"name":"Dorian Godon","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"FR","gc":24,"climb":54,"tt":58,"sprint":58,"hills":81,"oneday":66,"role":"Puncheur"},
+   {"name":"Michał Kwiatkowski","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"PL","gc":88,"climb":84,"tt":98,"sprint":76,"hills":94,"oneday":92,"role":"TT"},
+   {"name":"Joshua Tarling","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"GB","gc":8,"climb":12,"tt":88,"sprint":24,"hills":4,"oneday":8,"role":"TT"},
+   {"name":"Kévin Vauquelin","decade":"2020s","year":2026,"team":"Netcompany INEOS","nat":"FR","gc":79,"climb":70,"tt":86,"sprint":38,"hills":62,"oneday":45,"role":"TT"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Soudal Quick-Step",
+  "type": "WT",
+  "riders": [
+   {"name":"Tim Merlier","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"BE","gc":5,"climb":3,"tt":5,"sprint":98,"hills":32,"oneday":93,"role":"Sprinter"},
+   {"name":"Pascal Eenkhoorn","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"NL","gc":37,"climb":33,"tt":52,"sprint":60,"hills":33,"oneday":37,"role":"LeadOut"},
+   {"name":"Valentin Paret-peintre","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"FR","gc":48,"climb":64,"tt":2,"sprint":14,"hills":14,"oneday":5,"role":"Climber"},
+   {"name":"Jasper Stuyven","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"BE","gc":70,"climb":58,"tt":56,"sprint":95,"hills":97,"oneday":95,"role":"Puncheur"},
+   {"name":"Dylan Van Baarle","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"NL","gc":62,"climb":45,"tt":84,"sprint":74,"hills":65,"oneday":78,"role":"TT"},
+   {"name":"Bert Van Lerberghe","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"BE","gc":10,"climb":0,"tt":22,"sprint":80,"hills":6,"oneday":61,"role":"Sprinter"},
+   {"name":"Ilan Van Wilder","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"BE","gc":80,"climb":74,"tt":83,"sprint":18,"hills":49,"oneday":27,"role":"TT"},
+   {"name":"Louis Vervaeke","decade":"2020s","year":2026,"team":"Soudal Quick-Step","nat":"BE","gc":36,"climb":50,"tt":45,"sprint":23,"hills":15,"oneday":20,"role":"Climber"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Alpecin - Premier Tech",
+  "type": "WT",
+  "riders": [
+   {"name":"Mathieu Van Der Poel","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"NL","gc":68,"climb":67,"tt":84,"sprint":90,"hills":99,"oneday":99,"role":"Puncheur"},
+   {"name":"Ramses Debruyne","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"BE","gc":5,"climb":42,"tt":10,"sprint":25,"hills":6,"oneday":6,"role":"Domestique"},
+   {"name":"Silvan Dillier","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"CH","gc":56,"climb":42,"tt":72,"sprint":70,"hills":31,"oneday":62,"role":"TT"},
+   {"name":"Tim Marsman","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"NL","gc":5,"climb":4,"tt":35,"sprint":46,"hills":4,"oneday":3,"role":"Domestique"},
+   {"name":"Jasper Philipsen","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"BE","gc":51,"climb":34,"tt":49,"sprint":99,"hills":92,"oneday":97,"role":"Sprinter"},
+   {"name":"Edward Planckaert","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"BE","gc":14,"climb":20,"tt":10,"sprint":67,"hills":28,"oneday":29,"role":"Sprinter"},
+   {"name":"Jonas Rickaert","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"BE","gc":14,"climb":5,"tt":43,"sprint":77,"hills":3,"oneday":46,"role":"LeadOut"},
+   {"name":"Emiel Verstrynge","decade":"2020s","year":2026,"team":"Alpecin - Premier Tech","nat":"BE","gc":2,"climb":42,"tt":17,"sprint":15,"hills":4,"oneday":16,"role":"Domestique"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Team Jayco AlUla",
+  "type": "WT",
+  "riders": [
+   {"name":"Ben O'connor","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"AU","gc":93,"climb":91,"tt":78,"sprint":25,"hills":58,"oneday":42,"role":"GC"},
+   {"name":"Pascal Ackermann","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"DE","gc":26,"climb":26,"tt":30,"sprint":97,"hills":85,"oneday":91,"role":"Sprinter"},
+   {"name":"Luke Durbridge","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"AU","gc":69,"climb":23,"tt":93,"sprint":46,"hills":18,"oneday":48,"role":"TT"},
+   {"name":"Felix Engelhardt","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"DE","gc":27,"climb":41,"tt":9,"sprint":11,"hills":28,"oneday":23,"role":"Domestique"},
+   {"name":"Michael Matthews","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"AU","gc":41,"climb":72,"tt":84,"sprint":93,"hills":99,"oneday":96,"role":"Puncheur"},
+   {"name":"Kelland O'Brien","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"AU","gc":5,"climb":5,"tt":52,"sprint":18,"hills":6,"oneday":14,"role":"TT"},
+   {"name":"Luke Plapp","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"AU","gc":60,"climb":62,"tt":82,"sprint":16,"hills":27,"oneday":15,"role":"TT"},
+   {"name":"Mauro Schmid","decade":"2020s","year":2026,"team":"Team Jayco AlUla","nat":"CH","gc":68,"climb":71,"tt":81,"sprint":9,"hills":69,"oneday":66,"role":"TT"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Uno-X Mobility",
+  "type": "WT",
+  "riders": [
+   {"name":"Tobias Halland Johannessen","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"NO","gc":79,"climb":80,"tt":39,"sprint":20,"hills":60,"oneday":54,"role":"Climber"},
+   {"name":"Jonas Abrahamsen","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"NO","gc":12,"climb":27,"tt":10,"sprint":67,"hills":40,"oneday":62,"role":"LeadOut"},
+   {"name":"Anthon Charmig","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"DK","gc":33,"climb":36,"tt":19,"sprint":11,"hills":27,"oneday":7,"role":"Domestique"},
+   {"name":"Magnus Cort","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"DK","gc":72,"climb":68,"tt":80,"sprint":91,"hills":95,"oneday":74,"role":"Puncheur"},
+   {"name":"Anders Halland Johannessen","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"NO","gc":36,"climb":45,"tt":17,"sprint":20,"hills":7,"oneday":8,"role":"Domestique"},
+   {"name":"Anders Skaarseth","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"NO","gc":9,"climb":11,"tt":17,"sprint":48,"hills":13,"oneday":16,"role":"Domestique"},
+   {"name":"Torstein Træen","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"NO","gc":42,"climb":49,"tt":7,"sprint":24,"hills":6,"oneday":1,"role":"Domestique"},
+   {"name":"Søren Wærenskjold","decade":"2020s","year":2026,"team":"Uno-X Mobility","nat":"NO","gc":50,"climb":14,"tt":83,"sprint":83,"hills":24,"oneday":58,"role":"TT"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "NSN Cycling Team",
+  "type": "WT",
+  "riders": [
+   {"name":"Biniam Girmay","decade":"2020s","year":2026,"team":"NSN Cycling Team","nat":"ER","gc":4,"climb":40,"tt":41,"sprint":89,"hills":89,"oneday":90,"role":"AllRounder"},
+   {"name":"Lewis Askey","decade":"2020s","year":2026,"team":"NSN Cycling Team","nat":"GB","gc":25,"climb":22,"tt":10,"sprint":61,"hills":44,"oneday":52,"role":"LeadOut"},
+   {"name":"George Bennett","decade":"2010s","year":2026,"team":"NSN Cycling Team","nat":"NZ","gc":82,"climb":79,"tt":33,"sprint":11,"hills":49,"oneday":39,"role":"GC"},
+   {"name":"Marco Frigo","decade":"2020s","year":2026,"team":"NSN Cycling Team","nat":"IT","gc":22,"climb":50,"tt":50,"sprint":13,"hills":16,"oneday":5,"role":"Climber"},
+   {"name":"Matis Louvel","decade":"2020s","year":2026,"team":"NSN Cycling Team","nat":"FR","gc":7,"climb":19,"tt":29,"sprint":40,"hills":40,"oneday":58,"role":"AllRounder"},
+   {"name":"Krists Neilands","decade":"2020s","year":2026,"team":"NSN Cycling Team","nat":"LV","gc":52,"climb":52,"tt":55,"sprint":57,"hills":43,"oneday":47,"role":"LeadOut"},
+   {"name":"Jake Stewart","decade":"2020s","year":2026,"team":"NSN Cycling Team","nat":"GB","gc":31,"climb":28,"tt":15,"sprint":74,"hills":56,"oneday":26,"role":"LeadOut"},
+   {"name":"Tom Van Asbroeck","decade":"2020s","year":2026,"team":"NSN Cycling Team","nat":"BE","gc":35,"climb":27,"tt":11,"sprint":92,"hills":50,"oneday":88,"role":"Sprinter"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Movistar Team",
+  "type": "WT",
+  "riders": [
+   {"name":"Cian Uijtdebroeks","decade":"2020s","year":2026,"team":"Movistar Team","nat":"BE","gc":68,"climb":68,"tt":33,"sprint":1,"hills":13,"oneday":13,"role":"GC"},
+   {"name":"Pablo Castrillo","decade":"2020s","year":2026,"team":"Movistar Team","nat":"ES","gc":45,"climb":59,"tt":62,"sprint":0,"hills":12,"oneday":2,"role":"TT"},
+   {"name":"Jefferson Alveiro Cepeda","decade":"2020s","year":2026,"team":"Movistar Team","nat":"EC","gc":45,"climb":53,"tt":52,"sprint":1,"hills":21,"oneday":22,"role":"Climber"},
+   {"name":"Raúl García Pierna","decade":"2020s","year":2026,"team":"Movistar Team","nat":"ES","gc":31,"climb":50,"tt":68,"sprint":10,"hills":23,"oneday":4,"role":"TT"},
+   {"name":"Michel Hessmann","decade":"2020s","year":2026,"team":"Movistar Team","nat":"DE","gc":5,"climb":16,"tt":23,"sprint":12,"hills":6,"oneday":3,"role":"Domestique"},
+   {"name":"Nelson Oliveira","decade":"2020s","year":2026,"team":"Movistar Team","nat":"PT","gc":66,"climb":55,"tt":98,"sprint":39,"hills":55,"oneday":32,"role":"TT"},
+   {"name":"Javier Romo","decade":"2020s","year":2026,"team":"Movistar Team","nat":"ES","gc":49,"climb":51,"tt":35,"sprint":12,"hills":26,"oneday":12,"role":"Climber"},
+   {"name":"Einer Rubio","decade":"2020s","year":2026,"team":"Movistar Team","nat":"CO","gc":76,"climb":79,"tt":28,"sprint":9,"hills":20,"oneday":11,"role":"Climber"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Lotto Intermarché",
+  "type": "WT",
+  "riders": [
+   {"name":"Arnaud De Lie","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"BE","gc":43,"climb":32,"tt":2,"sprint":92,"hills":87,"oneday":95,"role":"AllRounder"},
+   {"name":"Huub Artz","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"NL","gc":6,"climb":20,"tt":51,"sprint":52,"hills":7,"oneday":8,"role":"Sprinter"},
+   {"name":"Jenno Berckmoes","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"BE","gc":40,"climb":29,"tt":26,"sprint":52,"hills":39,"oneday":39,"role":"Domestique"},
+   {"name":"Lars Craps","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"BE","gc":9,"climb":24,"tt":6,"sprint":18,"hills":6,"oneday":3,"role":"Domestique"},
+   {"name":"Liam Slock","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"BE","gc":15,"climb":17,"tt":4,"sprint":26,"hills":8,"oneday":11,"role":"Domestique"},
+   {"name":"Lennert Van Eetvelt","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"BE","gc":62,"climb":69,"tt":38,"sprint":12,"hills":32,"oneday":33,"role":"Climber"},
+   {"name":"Baptiste Veistroffer","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"FR","gc":5,"climb":13,"tt":22,"sprint":24,"hills":5,"oneday":3,"role":"Domestique"},
+   {"name":"Georg Zimmermann","decade":"2020s","year":2026,"team":"Lotto Intermarché","nat":"DE","gc":50,"climb":57,"tt":0,"sprint":31,"hills":50,"oneday":63,"role":"AllRounder"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Cofidis",
+  "type": "PRT",
+  "riders": [
+   {"name":"Ion Izagirre","decade":"2020s","year":2026,"team":"Cofidis","nat":"ES","gc":97,"climb":96,"tt":96,"sprint":44,"hills":91,"oneday":81,"role":"GC"},
+   {"name":"Piet Allegaert","decade":"2020s","year":2026,"team":"Cofidis","nat":"BE","gc":7,"climb":9,"tt":44,"sprint":80,"hills":27,"oneday":63,"role":"Sprinter"},
+   {"name":"Alex Aranburu","decade":"2020s","year":2026,"team":"Cofidis","nat":"ES","gc":62,"climb":80,"tt":58,"sprint":69,"hills":94,"oneday":86,"role":"Puncheur"},
+   {"name":"Jenthe Biermans","decade":"2020s","year":2026,"team":"Cofidis","nat":"BE","gc":10,"climb":17,"tt":16,"sprint":69,"hills":37,"oneday":60,"role":"LeadOut"},
+   {"name":"Milan Fretin","decade":"2020s","year":2026,"team":"Cofidis","nat":"BE","gc":5,"climb":15,"tt":10,"sprint":84,"hills":21,"oneday":58,"role":"Sprinter"},
+   {"name":"Alex Kirsch","decade":"2020s","year":2026,"team":"Cofidis","nat":"LU","gc":19,"climb":19,"tt":71,"sprint":71,"hills":23,"oneday":23,"role":"TT"},
+   {"name":"Hugo Page","decade":"2020s","year":2026,"team":"Cofidis","nat":"FR","gc":9,"climb":16,"tt":32,"sprint":61,"hills":42,"oneday":38,"role":"LeadOut"},
+   {"name":"Benjamin Thomas","decade":"2020s","year":2026,"team":"Cofidis","nat":"FR","gc":56,"climb":40,"tt":85,"sprint":57,"hills":59,"oneday":29,"role":"TT"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Pinarello Q36.5 Pro Cycling Team",
+  "type": "PRT",
+  "riders": [
+   {"name":"Tom Pidcock","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"GB","gc":67,"climb":79,"tt":35,"sprint":66,"hills":86,"oneday":89,"role":"AllRounder"},
+   {"name":"Xabier Mikel Azparren","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"ES","gc":8,"climb":9,"tt":67,"sprint":18,"hills":5,"oneday":3,"role":"TT"},
+   {"name":"Chris Harper","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"AU","gc":58,"climb":61,"tt":51,"sprint":46,"hills":14,"oneday":13,"role":"Climber"},
+   {"name":"Quinten Hermans","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"BE","gc":34,"climb":50,"tt":25,"sprint":53,"hills":62,"oneday":55,"role":"Puncheur"},
+   {"name":"Damien Howson","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"AU","gc":75,"climb":57,"tt":71,"sprint":18,"hills":28,"oneday":13,"role":"GC"},
+   {"name":"Xandro Meurisse","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"BE","gc":71,"climb":61,"tt":47,"sprint":72,"hills":61,"oneday":64,"role":"LeadOut"},
+   {"name":"Brent Van Moer","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"BE","gc":37,"climb":17,"tt":56,"sprint":45,"hills":27,"oneday":36,"role":"TT"},
+   {"name":"Fred Wright","decade":"2020s","year":2026,"team":"Pinarello Q36.5 Pro Cycling Team","nat":"GB","gc":38,"climb":48,"tt":71,"sprint":56,"hills":74,"oneday":56,"role":"Puncheur"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Groupama - FDJ United",
+  "type": "WT",
+  "riders": [
+   {"name":"Romain Grégoire","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"FR","gc":57,"climb":73,"tt":60,"sprint":34,"hills":80,"oneday":75,"role":"Puncheur"},
+   {"name":"Clément Berthet","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"FR","gc":48,"climb":60,"tt":28,"sprint":3,"hills":20,"oneday":35,"role":"Climber"},
+   {"name":"Clément Braz Afonso","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"FR","gc":10,"climb":43,"tt":22,"sprint":15,"hills":7,"oneday":13,"role":"Domestique"},
+   {"name":"Ewen Costiou","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"FR","gc":42,"climb":43,"tt":50,"sprint":16,"hills":16,"oneday":21,"role":"Domestique"},
+   {"name":"Lorenzo Germani","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"IT","gc":9,"climb":20,"tt":43,"sprint":9,"hills":6,"oneday":5,"role":"Domestique"},
+   {"name":"Guillaume Martin","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"FR","gc":94,"climb":93,"tt":9,"sprint":36,"hills":81,"oneday":82,"role":"GC"},
+   {"name":"Quentin Pacher","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"FR","gc":61,"climb":64,"tt":42,"sprint":42,"hills":73,"oneday":49,"role":"Puncheur"},
+   {"name":"Clément Russo","decade":"2020s","year":2026,"team":"Groupama - FDJ United","nat":"FR","gc":17,"climb":4,"tt":30,"sprint":66,"hills":15,"oneday":31,"role":"LeadOut"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Tudor Pro Cycling Team",
+  "type": "PRT",
+  "riders": [
+   {"name":"Julian Alaphilippe","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"FR","gc":90,"climb":97,"tt":89,"sprint":78,"hills":99,"oneday":98,"role":"Puncheur"},
+   {"name":"Arvid De Kleijn","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"NL","gc":5,"climb":1,"tt":6,"sprint":95,"hills":13,"oneday":61,"role":"Sprinter"},
+   {"name":"Marco Haller","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"AT","gc":49,"climb":21,"tt":46,"sprint":73,"hills":38,"oneday":66,"role":"LeadOut"},
+   {"name":"Marc Hirschi","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"CH","gc":74,"climb":84,"tt":64,"sprint":37,"hills":91,"oneday":96,"role":"AllRounder"},
+   {"name":"Rick Pluimers","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"NL","gc":8,"climb":31,"tt":30,"sprint":55,"hills":32,"oneday":33,"role":"Sprinter"},
+   {"name":"Michael Storer","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"AU","gc":83,"climb":85,"tt":49,"sprint":0,"hills":37,"oneday":53,"role":"Climber"},
+   {"name":"Matteo Trentin","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"IT","gc":58,"climb":65,"tt":63,"sprint":96,"hills":98,"oneday":97,"role":"Puncheur"},
+   {"name":"Yannis Voisard","decade":"2020s","year":2026,"team":"Tudor Pro Cycling Team","nat":"CH","gc":51,"climb":50,"tt":49,"sprint":12,"hills":16,"oneday":5,"role":"GC"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "TotalEnergies",
+  "type": "PRT",
+  "riders": [
+   {"name":"Jordan Jegat","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":49,"climb":61,"tt":13,"sprint":5,"hills":36,"oneday":28,"role":"Climber"},
+   {"name":"Nicolas Breuillard","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":12,"climb":27,"tt":9,"sprint":7,"hills":7,"oneday":8,"role":"Domestique"},
+   {"name":"Joris Delbove","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":20,"climb":27,"tt":22,"sprint":24,"hills":8,"oneday":11,"role":"Domestique"},
+   {"name":"Alexandre Delettre","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":43,"climb":38,"tt":11,"sprint":32,"hills":43,"oneday":45,"role":"Domestique"},
+   {"name":"Thibault Guernalec","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":31,"climb":15,"tt":84,"sprint":18,"hills":6,"oneday":3,"role":"TT"},
+   {"name":"Mathis Le Berre","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":8,"climb":23,"tt":0,"sprint":27,"hills":13,"oneday":10,"role":"Domestique"},
+   {"name":"Anthony Turgis","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":53,"climb":37,"tt":50,"sprint":85,"hills":65,"oneday":84,"role":"Sprinter"},
+   {"name":"Mattéo Vercher","decade":"2020s","year":2026,"team":"TotalEnergies","nat":"FR","gc":9,"climb":38,"tt":2,"sprint":3,"hills":18,"oneday":17,"role":"Domestique"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Team Picnic PostNL",
+  "type": "WT",
+  "riders": [
+   {"name":"Warren Barguil","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"FR","gc":91,"climb":92,"tt":38,"sprint":39,"hills":84,"oneday":83,"role":"Climber"},
+   {"name":"Frits Biesterbos","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"NL","gc":6,"climb":3,"tt":23,"sprint":46,"hills":5,"oneday":13,"role":"Domestique"},
+   {"name":"Pavel Bittner","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"CZ","gc":11,"climb":15,"tt":24,"sprint":79,"hills":44,"oneday":43,"role":"LeadOut"},
+   {"name":"John Degenkolb","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"DE","gc":54,"climb":35,"tt":47,"sprint":96,"hills":94,"oneday":97,"role":"AllRounder"},
+   {"name":"Robbe Dhondt","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"BE","gc":6,"climb":13,"tt":10,"sprint":10,"hills":4,"oneday":3,"role":"Domestique"},
+   {"name":"Niklas Märkl","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"DE","gc":6,"climb":9,"tt":22,"sprint":56,"hills":8,"oneday":11,"role":"LeadOut"},
+   {"name":"Julius Van Den Berg","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"NL","gc":11,"climb":5,"tt":30,"sprint":60,"hills":4,"oneday":13,"role":"Sprinter"},
+   {"name":"Frank Van Den Broek","decade":"2020s","year":2026,"team":"Team Picnic PostNL","nat":"NL","gc":33,"climb":49,"tt":31,"sprint":18,"hills":16,"oneday":9,"role":"Domestique"}
+  ]
+ },
+ {
+  "year": 2026,
+  "name": "Caja Rural - Seguros RGA",
+  "type": "PRT",
+  "riders": [
+   {"name":"Fernando Gaviria","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"CO","gc":11,"climb":23,"tt":38,"sprint":96,"hills":86,"oneday":72,"role":"Sprinter"},
+   {"name":"Abel Balderstone","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"ES","gc":22,"climb":39,"tt":43,"sprint":1,"hills":5,"oneday":3,"role":"Domestique"},
+   {"name":"Sebastian Berwick","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"AU","gc":48,"climb":45,"tt":9,"sprint":17,"hills":11,"oneday":4,"role":"Domestique"},
+   {"name":"Alex Molenaar","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"NL","gc":19,"climb":26,"tt":43,"sprint":38,"hills":26,"oneday":18,"role":"Domestique"},
+   {"name":"Joel Nicolau","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"ES","gc":16,"climb":35,"tt":9,"sprint":26,"hills":14,"oneday":13,"role":"Domestique"},
+   {"name":"Stefano Oldani","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"IT","gc":19,"climb":50,"tt":19,"sprint":58,"hills":67,"oneday":42,"role":"Puncheur"},
+   {"name":"Jakub Otruba","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"CZ","gc":31,"climb":33,"tt":67,"sprint":29,"hills":7,"oneday":3,"role":"TT"},
+   {"name":"José Félix Parra","decade":"2020s","year":2026,"team":"Caja Rural - Seguros RGA","nat":"ES","gc":36,"climb":50,"tt":1,"sprint":1,"hills":6,"oneday":9,"role":"Climber"}
+  ]
  }
 ]
