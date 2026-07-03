@@ -2,7 +2,7 @@
 // This is where Effect earns its keep — typed failures instead of throws.
 // MVP uses static committed CSVs; live PCS scraping is a later phase.
 
-import { Data, Effect } from "effect"
+import { Data, Effect, Schema } from "effect"
 import type { Rider, Role, Stage, StageType, Team } from "./domain"
 
 export class DataLoadError extends Data.TaggedError("DataLoadError")<{
@@ -62,15 +62,54 @@ export const loadRiders: Effect.Effect<ReadonlyArray<Rider>, DataLoadError> = re
   ),
 )
 
+const TEAMS_FILE = "data/tdf_teams.json"
+
+// Runtime shape of the scraped teams file. The old JSON.parse cast trusted the
+// scraper blindly, so a malformed roster (a missing field, a string where a
+// rating should be) surfaced as a confusing crash deep in the sim. Decoding at
+// the edge turns that into a typed DataLoadError like every other load failure.
+// Enums stay loose (Schema.String) so a new PCS role/team tag never hard-fails.
+const TeamsSchema = Schema.Array(
+  Schema.Struct({
+    year: Schema.Number,
+    name: Schema.String,
+    type: Schema.String,
+    riders: Schema.Array(
+      Schema.Struct({
+        name: Schema.String,
+        decade: Schema.String,
+        year: Schema.Number,
+        team: Schema.String,
+        nat: Schema.String,
+        gc: Schema.Number,
+        climb: Schema.Number,
+        tt: Schema.Number,
+        sprint: Schema.Number,
+        hills: Schema.Number,
+        oneday: Schema.Number,
+        role: Schema.String,
+      }),
+    ),
+  }),
+)
+
 /** Load the scraped historical Tour teams (real rosters + ratings) the draft draws from. */
 export const loadTeams: Effect.Effect<ReadonlyArray<Team>, DataLoadError> = Effect.tryPromise({
-  try: () => Bun.file("data/tdf_teams.json").text(),
-  catch: (e) => new DataLoadError({ file: "data/tdf_teams.json", reason: String(e) }),
+  try: () => Bun.file(TEAMS_FILE).text(),
+  catch: (e) => new DataLoadError({ file: TEAMS_FILE, reason: String(e) }),
 }).pipe(
   Effect.flatMap((txt) =>
     Effect.try({
-      try: () => JSON.parse(txt) as ReadonlyArray<Team>,
-      catch: (e) => new DataLoadError({ file: "data/tdf_teams.json", reason: String(e) }),
+      try: () => JSON.parse(txt) as unknown,
+      catch: (e) => new DataLoadError({ file: TEAMS_FILE, reason: `invalid JSON: ${e}` }),
     }),
   ),
+  Effect.flatMap((parsed) =>
+    Schema.decodeUnknown(TeamsSchema)(parsed).pipe(
+      Effect.mapError(
+        (e) => new DataLoadError({ file: TEAMS_FILE, reason: `malformed teams data: ${e}` }),
+      ),
+    ),
+  ),
+  Effect.map((teams) => teams as ReadonlyArray<Team>),
 )
