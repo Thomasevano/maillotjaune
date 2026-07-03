@@ -149,6 +149,10 @@ test("a sprint train shelters the leader from flat crosswinds", () => {
   expect(withTrain).toBeLessThan(noTrain)
 })
 
+test("simulateRace rejects an empty squad with a clear error", () => {
+  expect(() => simulateRace([], STAGES, field, mulberry32(1))).toThrow("empty squad")
+})
+
 test("a puncheur loses less on hilly stages than a pure sprinter", () => {
   const stages: ReadonlyArray<Stage> = [
     { no: 1, name: "hilly", type: "hilly", distanceKm: 185, mountain: 45, summit: false },

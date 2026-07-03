@@ -158,6 +158,9 @@ export function simulateRace(
   field: ReadonlyArray<Team>,
   rng: Rng,
 ): RaceResult {
+  // teamBest = minBy(own) reduces without a seed, so an empty squad would throw
+  // a cryptic "Reduce of empty array". Make the precondition explicit instead.
+  if (team.length === 0) throw new Error("simulateRace: cannot race an empty squad")
   const own = simulateSquad(team, stages, rng, true)
   const peloton = field.flatMap((ft) => simulateSquad(ft.riders, stages, rng, false))
   const standings = [...own, ...peloton].sort((a, b) => a.totalLoss - b.totalLoss)
