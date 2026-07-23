@@ -8,7 +8,7 @@
 // reproducible in tests; Effect lives only at the I/O edges (see data.ts, main.ts).
 
 import { Data, Effect } from "effect"
-import type { Rider, Role, Stage, Team } from "./domain"
+import type { Rider, Role, Stage, StageType, Team } from "./domain"
 
 export class TeamSelectError extends Data.TaggedError("TeamSelectError")<{
   readonly missing: ReadonlyArray<string>
@@ -35,6 +35,26 @@ const TTT_K = 0.8
 const HILLY_K = 0.6 // hilly stages open small gaps, decided by punch (hills + oneday)
 const CROSS_K = 5 // sec/flat-stage a leader risks in crosswinds with no sprint train
 const MAX_MTN_RELIEF = 0.2 // strong domestiques shave up to 20% off the squad's climbs
+
+// Rough cruising speed (km/h) per stage type — the bunch rolls fast on the flat,
+// crawls in the mountains. Used only to turn each stage's real distance (from
+// data/stages_2026.csv) into a believable elapsed time; the GC gaps themselves
+// come from stageLoss. Calibrated so a full route lands in the modern 79–84h band.
+const STAGE_KMH: Record<StageType, number> = {
+  flat: 44,
+  hilly: 42,
+  mtn: 35,
+  itt: 49,
+  ttt: 55,
+}
+
+/**
+ * Baseline elapsed time (seconds) for a route: sum of every stage's distance
+ * divided by its cruising speed. A rider's finishing time is this plus their
+ * simulated GC loss, so it is generated entirely from the stage data.
+ */
+export const routeTimeSec = (stages: ReadonlyArray<Stage>): number =>
+  stages.reduce((sec, s) => sec + (s.distanceKm / STAGE_KMH[s.type]) * 3600, 0)
 
 export type Rng = () => number // uniform [0, 1)
 

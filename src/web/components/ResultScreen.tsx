@@ -1,12 +1,17 @@
 import { useMemo, useState } from "react"
 import type { Rider } from "../../engine/domain"
-import { buildField, type RiderResult, simulateRace } from "../../engine/sim"
+import { buildField, type RiderResult, routeTimeSec, simulateRace } from "../../engine/sim"
 import { STAGES, TEAMS } from "../data"
-import { fmt, teamLabel } from "../format"
+import { fmt, fmtClock, teamLabel } from "../format"
 
 // Peloton size: this many real historical teams (~160 riders) across the eras
 // become the field your leader must beat — a full Tour-sized GC (matches CLI).
 const FIELD_TEAMS = 20
+
+// The sim models only GC time GAPS, not full elapsed time. routeTimeSec turns
+// the real 2026 stage distances into a baseline finishing time; a rider's clock
+// is that baseline plus their simulated loss, so it comes straight from the data.
+const ROUTE_TIME_SEC = routeTimeSec(STAGES)
 
 /**
  * Runs the pure race sim (../engine/sim) for the drafted squad against a fresh
@@ -85,7 +90,7 @@ export function ResultScreen({
                     </span>
                     <span className="truncate">{st.rider.name}</span>
                     <span className="ml-auto shrink-0 font-mono tabular-nums text-neutral-400">
-                      {pos === 1 ? fmt(st.totalLoss) : `+${fmt(st.totalLoss - winnerLoss)}`}
+                      {pos === 1 ? fmtClock(ROUTE_TIME_SEC + st.totalLoss) : `+${fmt(st.totalLoss - winnerLoss)}`}
                     </span>
                   </li>
                 )
@@ -162,8 +167,8 @@ function Row({
   isLeader: boolean
   own: boolean
 }) {
-  // The winner shows their whole race time; everyone else a gap to the winner.
-  const time = pos === 1 ? fmt(loss) : `+${fmt(loss - winnerLoss)}`
+  // The winner's clock is the route baseline plus their own loss; others a gap.
+  const time = pos === 1 ? fmtClock(ROUTE_TIME_SEC + loss) : `+${fmt(loss - winnerLoss)}`
   const tag = isLeader ? "← your leader" : own ? "← you" : ""
   return (
     <tr
@@ -179,7 +184,7 @@ function Row({
         {tag && <span className="ml-2 text-xs text-jaune">{tag}</span>}
       </td>
       <td className="px-3 py-2 text-neutral-400">{team}</td>
-      <td className="px-3 py-2 text-right font-mono tabular-nums">{time}</td>
+      <td className="whitespace-nowrap px-3 py-2 text-right font-mono tabular-nums">{time}</td>
     </tr>
   )
 }
