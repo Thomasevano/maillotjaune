@@ -1,6 +1,6 @@
 import { Effect } from "effect"
 import { useState } from "react"
-import type { Rider } from "../../engine/domain"
+import { type Rider, signatureRating } from "../../engine/domain"
 import {
   applyPick,
   availablePicks,
@@ -75,7 +75,9 @@ export function DraftScreen({ onComplete }: { onComplete: (squad: ReadonlyArray<
               </button>
             </div>
             <ul className="grid gap-2 sm:grid-cols-2">
-              {picks.map((r) => (
+              {picks.map((r) => {
+                const sig = signatureRating(r)
+                return (
                 <li key={r.name}>
                   <button
                     type="button"
@@ -84,14 +86,21 @@ export function DraftScreen({ onComplete }: { onComplete: (squad: ReadonlyArray<
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="truncate font-medium">{r.name}</span>
-                      <span className="shrink-0 rounded bg-neutral-800 px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-jaune group-hover:bg-neutral-700">
-                        {r.role}
-                      </span>
+                      <div className="flex shrink-0 items-baseline gap-2">
+                        <span className="tabular-nums text-sm font-bold text-jaune" title={`${sig.label} — the rating that defines this role`}>
+                          <span className="mr-0.5 text-[9px] font-medium uppercase tracking-wide text-neutral-400">{sig.label}</span>
+                          {sig.value}
+                        </span>
+                        <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-jaune group-hover:bg-neutral-700">
+                          {r.role}
+                        </span>
+                      </div>
                     </div>
                     <RatingBars rider={r} />
                   </button>
                 </li>
-              ))}
+                )
+              })}
             </ul>
           </div>
         )}

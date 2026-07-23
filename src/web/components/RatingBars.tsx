@@ -1,21 +1,12 @@
-import type { Rider } from "../../engine/domain"
+import { RATING_AXES, type Rider } from "../../engine/domain"
 
 // The six PCS capability axes (0–100) as compact labelled bars. Same six shown
 // in the CLI pick list (gc/cl/tt/sp/hi/od), here as a visual meter row.
-const AXES: ReadonlyArray<readonly [string, keyof Rider]> = [
-  ["GC", "gc"],
-  ["CL", "climb"],
-  ["TT", "tt"],
-  ["SP", "sprint"],
-  ["HI", "hills"],
-  ["OD", "oneday"],
-]
-
 export function RatingBars({ rider }: { rider: Rider }) {
   return (
     <div className="grid grid-cols-6 gap-1.5">
-      {AXES.map(([label, key]) => {
-        const v = rider[key] as number
+      {RATING_AXES.map(({ key, label }) => {
+        const v = rider[key]
         return (
           <div key={label} className="flex flex-col items-center gap-1">
             <span className="text-[10px] font-medium tabular-nums text-neutral-200">{v}</span>
