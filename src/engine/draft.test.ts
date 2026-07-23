@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { Effect, Exit } from "effect"
-import { loadTeams } from "./data"
+import { loadTeams } from "../cli/data"
 import type { Rider, Role, Team } from "./domain"
 import {
   ALL_ROLES,

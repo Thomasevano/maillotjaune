@@ -6,7 +6,7 @@
 
 import { Console, Effect } from "effect"
 import { loadRiders, loadStages, loadTeams } from "./data"
-import type { Rider, Team } from "./domain"
+import type { Rider, Team } from "../engine/domain"
 import {
   ALL_ROLES,
   applyPick,
@@ -16,8 +16,8 @@ import {
   drawPickableTeam,
   emptyDraft,
   isComplete,
-} from "./draft"
-import { buildField, pickTeam, simulateRace } from "./sim"
+} from "../engine/draft"
+import { buildField, pickTeam, simulateRace } from "../engine/sim"
 
 // Peloton size: this many real historical teams (~160 riders) sampled across the
 // eras become the field your leader must beat — a full Tour-sized GC, not one rival.
