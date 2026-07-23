@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jaune: #ffdd00;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-neutral-950 text-neutral-100 antialiased;
+}
